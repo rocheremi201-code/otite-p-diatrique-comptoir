@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Otite pédiatrique &lt; 6 ans — Arbre décisionnel comptoir</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-clean {
+        box-shadow: none !important;
+        border-color: #cbd5e1 !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20 no-print">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-teal-700 text-white flex items-center justify-center shrink-0" aria-hidden="true">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m6-6H6" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700">
+            Comptoir officinal • Enfant &lt; 6 ans
+          </span>
+          <h1 class="text-base sm:text-lg font-extrabold text-slate-900 leading-tight">
+            Arbre décisionnel — Douleur d&apos;oreille &amp; otite pédiatrique
+          </h1>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        id="btn-reset-top"
+        class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 active:bg-slate-300/70 transition cursor-pointer"
+      >
+        <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+        <span>Réinitialiser</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Sequential Questionnaire -->
+  <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 flex-1">
+    <form id="decision-form" class="space-y-6" novalidate>
+      <!-- Intro Prompt -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs print-clean">
+        <p class="text-sm text-slate-700 leading-relaxed">
+          Répondez d&apos;abord à l&apos;ensemble des questions ci-dessous au comptoir, puis cliquez sur
+          <strong class="text-slate-900">« Obtenir l&apos;orientation »</strong> en bas de page pour afficher le résultat unique et les consignes adaptées.
+        </p>
+      </div>
+
+      <!-- Neutral Questions Block -->
+      <section class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs space-y-5 print-clean">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Q1: Age band -->
+          <fieldset class="space-y-2">
+            <legend class="text-sm font-semibold text-slate-800 mb-1.5">
+              Q1. Quelle est la tranche d&apos;âge de l&apos;enfant ?
+            </legend>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-teal-400 cursor-pointer text-sm">
+              <input type="radio" name="ageGroup" value="under_3m" class="h-4 w-4 text-teal-700 focus:ring-teal-600 cursor-pointer" />
+              <span>Nourrisson <strong>&lt; 3 mois</strong></span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-teal-400 cursor-pointer text-sm">
+              <input type="radio" name="ageGroup" value="3m_2y" class="h-4 w-4 text-teal-700 focus:ring-teal-600 cursor-pointer" />
+              <span>Enfant de <strong>3 mois à 2 ans</strong></span>
+            </label>
+            <label class="flex items-center gap-2.5 p-2.5 rounded-xl border border-slate-200 hover:border-teal-400 cursor-pointer text-sm">
+              <input type="radio" name="ageGroup" value="over_2y" class="h-4 w-4 text-teal-700 focus:ring-teal-600 cursor-pointer" />
+              <span>Enfant de <strong>&gt; 2 ans à &lt; 6 ans</strong></span>
+            </label>
+          </fieldset>
+
+          <!-- Q2: Weight for paracetamol calculation -->
+          <div class="space-y-2">
+            <label for="weight-input" class="block text-sm font-semibold text-slate-800">
+              Q2. Quel est le poids actuel de l&apos;enfant (en kg) ?
+            </label>
+            <p class="text-xs text-slate-500">
+              Renseignez le poids en kilogrammes si disponible.
+            </p>
+            <div class="relative flex items-center pt-1">
+              <input
+                type="number"
+                id="weight-input"
+                min="2"
+                max="45"
+                step="0.5"
+                placeholder="Ex. : 11.5"
+                class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 pr-12 text-sm font-bold text-slate-900 focus:bg-white focus:border-teal-600 focus:ring-2 focus:ring-teal-500/20 outline-none transition"
+              />
+              <span class="absolute right-3.5 text-xs font-bold text-slate-500 pointer-events-none">kg</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3 pt-1 border-t border-slate-100">
+          <!-- Q3: Infant < 3 months with fever >= 38°C -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q3. L&apos;enfant a-t-il <strong>moins de 3 mois avec une température ≥ 38 °C</strong> ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="feverUnder3m" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="feverUnder3m" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q4: Retro-auricular / pinna signs -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q4. Observe-t-on un <strong>décollement du pavillon de l&apos;oreille, une rougeur ou un gonflement derrière l&apos;oreille</strong> ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="mastoiditis" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="mastoiditis" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q5: Neurological or general signs -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q5. L&apos;enfant présente-t-il une <strong>raideur de nuque, une fontanelle bombée, une somnolence inhabituelle, une hypotonie, des marbrures ou des pleurs inconsolables</strong> ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="severeSigns" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="severeSigns" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q6: Otorrhea -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q6. Y a-t-il un <strong>écoulement par l&apos;oreille</strong> ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="otorrhea" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="otorrhea" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q7: Pain intensity or fever >= 39°C -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q7. L&apos;enfant a-t-il une <strong>douleur marquée</strong> ou une <strong>température ≥ 39 °C</strong> ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="intenseSymptoms" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="intenseSymptoms" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q8: Risk terrain or grommets -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q8. L&apos;enfant porte-t-il des <strong>aérateurs transtympaniques (« yoyos »)</strong> ou a-t-il des antécédents d&apos;otites récidivantes / pathologie particulière ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="riskTerrain" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="riskTerrain" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q9: Evolution > 48h -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q9. Les symptômes sont-ils présents depuis <strong>plus de 48 heures sans amélioration</strong> ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="over48h" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="over48h" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q10: Request for ear drops without prescription -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q10. Une demande de <strong>gouttes auriculaires sans ordonnance</strong> est-elle formulée ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="wantsEarDrops" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="wantsEarDrops" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q11: Varicella or dehydration -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q11. Y a-t-il une <strong>varicelle</strong> ou une <strong>déshydratation</strong> ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="nsaidRisk" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="nsaidRisk" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- Q12: Antibiotic prescription -->
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50/50">
+            <span class="text-sm font-medium text-slate-800">
+              Q12. Une <strong>ordonnance d&apos;antibiotique</strong> est-elle associée à la prise en charge ?
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="hasAntibiotic" value="yes" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Oui</span>
+              </label>
+              <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white border border-slate-300 text-xs font-bold cursor-pointer hover:border-slate-400">
+                <input type="radio" name="hasAntibiotic" value="no" class="text-teal-700 focus:ring-teal-600 cursor-pointer" />
+                <span>Non</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Submit Action Row -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-1 no-print">
+        <p id="form-hint" class="text-xs text-slate-500">
+          Cliquez sur le bouton pour calculer l&apos;orientation finale à partir des réponses saisies.
+        </p>
+        <button
+          type="submit"
+          id="btn-evaluate"
+          class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl text-sm font-extrabold text-white bg-teal-700 hover:bg-teal-800 active:bg-teal-900 shadow-sm transition cursor-pointer"
+        >
+          <span>Obtenir l&apos;orientation</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+    </form>
+
+    <!-- FINAL OUTCOME PANEL (Hidden until submitted) -->
+    <section
+      id="outcome-panel"
+      aria-live="polite"
+      class="hidden mt-8 rounded-2xl border-2 p-5 sm:p-6 shadow-md space-y-5 print-clean"
+    >
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4 border-b border-black/10 pb-4">
+        <div class="space-y-1.5">
+          <span
+            id="outcome-badge"
+            class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white"
+          >
+            Orientation finale
+          </span>
+          <h2 id="outcome-title" class="text-2xl sm:text-3xl font-extrabold tracking-tight text-slate-900">
+            <!-- Populated dynamically -->
+          </h2>
+          <p id="outcome-summary" class="text-sm sm:text-base font-medium text-slate-800 leading-relaxed">
+            <!-- Populated dynamically -->
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0 no-print">
+          <button
+            type="button"
+            id="btn-print-outcome"
+            class="px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 cursor-pointer"
+          >
+            Imprimer
+          </button>
+          <button
+            type="button"
+            id="btn-reset-bottom"
+            class="px-3.5 py-2 rounded-lg text-xs font-bold bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 cursor-pointer"
+          >
+            Nouveau cas
+          </button>
+        </div>
+      </div>
+
+      <!-- Tailored Clinical Guidance Cards -->
+      <div id="outcome-details" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Populated dynamically -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 mt-10 print-clean">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-4 text-xs text-slate-500 flex flex-col sm:flex-row sm:justify-between gap-2">
+      <span>Outil d&apos;aide à la décision officinale (&lt; 6 ans) — Ne remplace pas l&apos;examen médical.</span>
+      <span>Paracétamol : 15 mg/kg/prise (max 60 mg/kg/j)</span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const form = document.getElementById('decision-form');
+      const outcomePanel = document.getElementById('outcome-panel');
+      const outcomeBadge = document.getElementById('outcome-badge');
+      const outcomeTitle = document.getElementById('outcome-title');
+      const outcomeSummary = document.getElementById('outcome-summary');
+      const outcomeDetails = document.getElementById('outcome-details');
+      const weightInput = document.getElementById('weight-input');
+      const formHint = document.getElementById('form-hint');
+
+      function getRadioValue(name) {
+        const checked = form.querySelector(`input[name="${name}"]:checked`);
+        return checked ? checked.value : null;
+      }
+
+      function formatDose(val) {
+        const rounded = Math.round(val * 10) / 10;
+        return rounded.toLocaleString('fr-FR', { minimumFractionDigits: 0, maximumFractionDigits: 1 });
+      }
+
+      function buildParacetamolCard(weight) {
+        if (!Number.isFinite(weight) || weight <= 0 || weight > 60) {
+          return `
+            <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-1.5">
+              <h3 class="text-sm font-extrabold text-slate-900">Antalgie — Paracétamol (15 mg/kg/prise)</h3>
+              <p class="text-xs text-slate-700 leading-relaxed">
+                Poids non renseigné : posologie usuelle de <strong>15 mg/kg toutes les 6 heures</strong> (maximum <strong>60 mg/kg/jour</strong>). Demander le poids récent de l&apos;enfant et utiliser la pipette graduée en kg.
+              </p>
+            </div>
+          `;
+        }
+
+        const dosePerTake = weight * 15;
+        const maxDaily = weight * 60;
+
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Antalgie — Paracétamol (${formatDose(weight)} kg)</h3>
+            <div class="grid grid-cols-2 gap-2 text-xs">
+              <div class="p-2 rounded-lg bg-teal-50 border border-teal-200">
+                <div class="text-slate-600 font-medium">Par prise (toutes les 6 h)</div>
+                <div class="text-sm font-extrabold text-teal-950 mt-0.5">${formatDose(dosePerTake)} mg</div>
+              </div>
+              <div class="p-2 rounded-lg bg-slate-50 border border-slate-200">
+                <div class="text-slate-600 font-medium">Max / 24 h (60 mg/kg/j)</div>
+                <div class="text-sm font-extrabold text-slate-900 mt-0.5">${formatDose(maxDaily)} mg</div>
+              </div>
+            </div>
+            <p class="text-xs text-slate-700 leading-relaxed">
+              Vérifier le poids récent de l&apos;enfant et utiliser uniquement la pipette graduée en kg.
+            </p>
+          </div>
+        `;
+      }
+
+      function buildSafetyAndAdherenceCard(wantsEarDrops, nsaidRisk, hasAntibiotic) {
+        const items = [];
+
+        if (wantsEarDrops === 'yes') {
+          items.push(
+            '<strong>Gouttes auriculaires sans otoscopie :</strong> risque de contre-indication si perforation tympanique (notamment si écoulement) ; privilégier l\'antalgie orale.'
+          );
+        } else {
+          items.push(
+            '<strong>Éviter les gouttes auriculaires sans avis médical</strong> (tympan non vérifié au comptoir), ni huiles essentielles ou cotons-tiges.'
+          );
+        }
+
+        if (nsaidRisk === 'yes') {
+          items.push(
+            '<strong>Ibuprofène :</strong> ne pas utiliser en cas de varicelle ou de déshydratation ; privilégier le paracétamol.'
+          );
+        } else {
+          items.push(
+            '<strong>Ibuprofène (≥ 3 mois et &gt; 5 kg) :</strong> uniquement si besoin en 2e intention / avis médical, en l\'absence de varicelle et de déshydratation.'
+          );
+        }
+
+        if (hasAntibiotic === 'yes') {
+          items.push(
+            '<strong>Antibiotique prescrit :</strong> la douleur peut persister pendant 24 à 48 h avant l\'effet de l\'antibiotique (maintenir l\'antalgique) ; terminer la durée totale prescrite même si la douleur disparaît.'
+          );
+        } else {
+          items.push(
+            '<strong>Suivi de la douleur :</strong> évaluer l\'évolution sous antalgie et consulter un médecin en cas de persistance au-delà de 48 h ou d\'aggravation.'
+          );
+        }
+
+        return `
+          <div class="bg-white rounded-xl border border-slate-200 p-4 space-y-2">
+            <h3 class="text-sm font-extrabold text-slate-900">Conseils thérapeutiques &amp; observance</h3>
+            <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+              ${items.map((txt) => `<li>${txt}</li>`).join('')}
+            </ul>
+          </div>
+        `;
+      }
+
+      function evaluateTree(event) {
+        event.preventDefault();
+
+        const ageGroup = getRadioValue('ageGroup');
+        const feverUnder3m = getRadioValue('feverUnder3m');
+        const mastoiditis = getRadioValue('mastoiditis');
+        const severeSigns = getRadioValue('severeSigns');
+        const otorrhea = getRadioValue('otorrhea');
+        const intenseSymptoms = getRadioValue('intenseSymptoms');
+        const riskTerrain = getRadioValue('riskTerrain');
+        const over48h = getRadioValue('over48h');
+        const wantsEarDrops = getRadioValue('wantsEarDrops');
+        const nsaidRisk = getRadioValue('nsaidRisk');
+        const hasAntibiotic = getRadioValue('hasAntibiotic');
+        const weight = parseFloat(weightInput.value);
+
+        const isEmergency =
+          feverUnder3m === 'yes' ||
+          mastoiditis === 'yes' ||
+          severeSigns === 'yes' ||
+          (ageGroup === 'under_3m' && feverUnder3m !== 'no');
+
+        const needsDoctor =
+          !isEmergency &&
+          (ageGroup === '3m_2y' ||
+            ageGroup === 'under_3m' ||
+            otorrhea === 'yes' ||
+            intenseSymptoms === 'yes' ||
+            riskTerrain === 'yes' ||
+            over48h === 'yes');
+
+        outcomePanel.classList.remove('hidden');
+        outcomePanel.className = 'mt-8 rounded-2xl border-2 p-5 sm:p-6 shadow-md space-y-5 print-clean';
+
+        if (isEmergency) {
+          outcomePanel.classList.add('bg-rose-50', 'border-rose-400');
+          outcomeBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white bg-rose-600';
+          outcomeBadge.textContent = 'Orientation finale';
+          outcomeTitle.textContent = 'URGENCES PÉDIATRIQUES';
+          outcomeSummary.textContent =
+            'Les éléments recueillis justifient une orientation immédiate vers les urgences pédiatriques sans retarder la prise en charge.';
+
+          outcomeDetails.innerHTML = `
+            ${buildParacetamolCard(weight)}
+            <div class="bg-white rounded-xl border border-rose-200 p-4 space-y-2">
+              <h3 class="text-sm font-extrabold text-rose-900">Conduite immédiate au comptoir</h3>
+              <ul class="text-xs text-slate-700 space-y-1.5 list-disc pl-4 leading-relaxed">
+                <li><strong>Orientation sans délai</strong> vers les urgences pédiatriques.</li>
+                <li>Une dose de paracétamol peut être administrée si le poids récent est connu et que l\'état de l\'enfant le permet.</li>
+                <li>Aucune goutte auriculaire sans avis médical.</li>
+              </ul>
+            </div>
+          `;
+        } else if (needsDoctor) {
+          outcomePanel.classList.add('bg-amber-50', 'border-amber-400');
+          outcomeBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white bg-amber-600';
+          outcomeBadge.textContent = 'Orientation finale';
+          outcomeTitle.textContent = 'CONSULTER UN MÉDECIN';
+          outcomeSummary.textContent =
+            'Une consultation médicale (dans les 24–48 h) est recommandée pour examen otoscopique, associée à une prise en charge de la douleur au comptoir.';
+
+          outcomeDetails.innerHTML = `
+            ${buildParacetamolCard(weight)}
+            ${buildSafetyAndAdherenceCard(wantsEarDrops, nsaidRisk, hasAntibiotic)}
+          `;
+        } else {
+          outcomePanel.classList.add('bg-emerald-50', 'border-emerald-400');
+          outcomeBadge.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider text-white bg-emerald-700';
+          outcomeBadge.textContent = 'Orientation finale';
+          outcomeTitle.textContent = 'CONSEIL À LA PHARMACIE';
+          outcomeSummary.textContent =
+            'Un conseil antalgique et les mesures associées peuvent être mis en place à la pharmacie avec surveillance sur 48 h (consulter un médecin si les symptômes persistent au-delà de 48 h ou s\'aggravent).';
+
+          outcomeDetails.innerHTML = `
+            ${buildParacetamolCard(weight)}
+            ${buildSafetyAndAdherenceCard(wantsEarDrops, nsaidRisk, hasAntibiotic)}
+          `;
+        }
+
+        formHint.textContent = 'Orientation mise à jour. Modifiez vos réponses puis cliquez à nouveau si besoin.';
+        outcomePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+
+      function resetForm() {
+        form.reset();
+        outcomePanel.classList.add('hidden');
+        outcomeDetails.innerHTML = '';
+        formHint.textContent = 'Cliquez sur le bouton pour calculer l\'orientation finale à partir des réponses saisies.';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      form.addEventListener('submit', evaluateTree);
+      document.getElementById('btn-reset-top').addEventListener('click', resetForm);
+      document.getElementById('btn-reset-bottom').addEventListener('click', resetForm);
+      document.getElementById('btn-print-outcome').addEventListener('click', function () {
+        window.print();
+      });
+    })();
+  </script>
+</body>
+</html>
